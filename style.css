@@ -1,0 +1,84 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --pink: #ff7ba8;
+  --rose: #ff477e;
+  --cream: #fff4f6;
+  --muted: #d8bdce;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: grid;
+  place-items: center;
+  padding: 34px 18px;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(111, 42, 91, .42), transparent 55%),
+    linear-gradient(145deg, #100916 0%, #211025 48%, #120b1b 100%);
+  font-family: 'DM Sans', sans-serif;
+}
+
+#particles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.ambient { position: fixed; width: 340px; height: 340px; border-radius: 50%; filter: blur(95px); opacity: .18; pointer-events: none; }
+.ambient-one { background: #ff397d; top: 8%; left: -170px; }
+.ambient-two { background: #a45bda; bottom: -180px; right: -120px; }
+
+.container { position: relative; z-index: 1; width: min(100%, 760px); text-align: center; }
+.eyebrow, .card-topline { color: #e8b7ce; font-size: 10px; letter-spacing: .28em; font-weight: 700; }
+.sparkle { color: #ff91b8; padding: 0 8px; }
+.intro { animation: appear .9s ease both; }
+.heart-wrap { height: 210px; display: grid; place-items: center; margin: 28px auto 4px; }
+.heart-button { position: relative; width: 160px; height: 160px; border: 0; background: transparent; cursor: pointer; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 22px rgba(255, 63, 125, .42)); }
+.heart { position: absolute; width: 94px; height: 94px; left: 33px; top: 39px; background: linear-gradient(140deg, #ff9dbd, #ff397b 68%, #dc1f68); transform: rotate(-45deg); border-radius: 12px 0 12px 0; }
+.heart::before, .heart::after { content: ""; position: absolute; width: 94px; height: 94px; border-radius: 50%; background: inherit; }
+.heart::before { top: -47px; left: 0; }
+.heart::after { left: 47px; top: 0; }
+.heart-shine { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.48); font-size: 32px; transform: translate(5px, 5px); pointer-events: none; }
+h1 { font: 700 clamp(38px, 7vw, 62px)/1.12 'Playfair Display', serif; letter-spacing: -.035em; margin-top: 2px; }
+h1 em { color: #ff8eb5; font-weight: 600; }
+.hint { margin-top: 18px; color: var(--muted); font-size: 14px; letter-spacing: .03em; }
+.tiny-stars { margin-top: 28px; color: #f6a6c3; opacity: .8; letter-spacing: .5em; }
+.footer-note { margin-top: 38px; color: #9f8298; font-size: 11px; letter-spacing: .12em; }
+.footer-note span { color: #ff78a6; }
+
+.hidden { display: none !important; }
+.gift-card {
+  width: min(100%, 620px);
+  margin: 30px auto 0;
+  padding: clamp(28px, 6vw, 52px);
+  border: 1px solid rgba(255, 190, 216, .25);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+  box-shadow: 0 24px 90px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.12);
+  backdrop-filter: blur(18px);
+  animation: cardIn .85s cubic-bezier(.2,.8,.2,1) both;
+}
+.card-topline { letter-spacing: .22em; }
+.card-topline span { color: #ff8db6; padding: 0 8px; }
+.birthday-icon { font-size: 42px; margin: 24px 0 10px; filter: drop-shadow(0 5px 12px rgba(255,128,170,.25)); }
+.gift-card h2 { font: 700 clamp(32px, 6vw, 48px)/1.15 'Playfair Display', serif; color: #fff0f5; }
+.gift-card h2 span { color: #ff8fb6; }
+.divider { display: flex; align-items: center; gap: 14px; width: min(220px, 70%); margin: 22px auto; color: #ff82ad; }
+.divider::before, .divider::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(255,144,184,.65)); }
+.divider::after { transform: rotate(180deg); }
+.message { color: #f4dce7; font-size: clamp(14px, 2.4vw, 17px); line-height: 1.95; white-space: normal; }
+.card-footer { margin-top: 25px; color: #c9a7ba; font-size: 12px; letter-spacing: .12em; }
+.card-footer span { color: #ff79a6; }
+.replay { margin-top: 28px; padding: 12px 23px; border: 1px solid rgba(255,255,255,.2); border-radius: 30px; color: white; background: linear-gradient(110deg, #ff548b, #c94791); font: 600 13px 'DM Sans', sans-serif; cursor: pointer; box-shadow: 0 8px 24px rgba(255,65,130,.22); transition: transform .2s, box-shadow .2s; }
+.replay:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255,65,130,.35); }
+
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+@keyframes appear { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 480px) {
+  body { padding: 28px 14px; }
+  .heart-wrap { height: 180px; }
+  .gift-card { border-radius: 22px; }
+  .message { line-height: 1.8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
